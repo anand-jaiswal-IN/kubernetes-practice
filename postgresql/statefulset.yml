@@ -1,0 +1,40 @@
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: postgresql-db
+  namespace: database
+spec:
+  selector:
+    matchLabels:
+      app: database
+  replicas: 3
+
+  template:
+    metadata:
+      labels:
+        app: database
+    spec:
+      containers:
+        - name: postgresql-db-c
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: postgresql-db-user
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgresql-db-password
+                  key: POSTGRES_PASSWORD
+
+          volumeMounts:
+            - name: postgresql-db-data
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: postgresql-db-data
+          persistentVolumeClaim:
+            claimName: local-pvc

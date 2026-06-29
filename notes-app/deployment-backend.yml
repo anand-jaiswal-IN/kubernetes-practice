@@ -1,0 +1,41 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-app-backend-deployment
+  namespace: notes-app
+  labels:
+    app: notes-app-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: notes-app-backend
+  template:
+    metadata:
+      labels:
+        app: notes-app-backend
+    spec:
+      containers:
+        - name: notes-app-backend-c
+          image: anandjaiswalprofessional/notes-app-backend:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: SECRET_KEY
+              value: "6gl&@h8g=+l9pfh8%34sy-6=g5)cu@9n2l!5ahfrfl2ybestjx"
+            - name: DEBUG
+              value: "False"
+            - name: ALLOWED_HOSTS
+              value: "localhost,127.0.0.1,backend"
+            - name: FRONTEND_URL
+              value: "http://localhost:3000,http://localhost"
+            - name: DB_NAME
+              value: "notes_app"
+            - name: DB_USER
+              value: "postgres"
+            - name: DB_PASSWORD
+              value: "notes_app_password"
+            - name: DB_HOST
+              value: "db"
+            - name: DB_PORT
+              value: "5432"

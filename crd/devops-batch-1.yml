@@ -1,0 +1,15 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: devops
+---
+kind: DevOpsBatch
+apiVersion: trainwithshubham.com/v1
+metadata:
+  name: devops-batch-1
+  namespace: devops
+spec:
+  name: Devops zero to hero batch 1
+  duration: 3 months
+  platform: trainwithshubham.com
+  mode: live

@@ -1,0 +1,12 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod
+  namespace: nginx
+spec:
+  # nodeName: minikube-m02
+  containers:
+    - name: nginx-c
+      image: nginx:latest
+      ports:
+        - containerPort: 80

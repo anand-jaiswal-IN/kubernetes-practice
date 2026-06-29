@@ -1,0 +1,29 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-app-db-deployment
+  namespace: notes-app
+  labels:
+    app: notes-app-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notes-app-db
+  template:
+    metadata:
+      labels:
+        app: notes-app-db
+    spec:
+      containers:
+        - name: notes-app-db-c
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: "notes_app"
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              value: "notes_app_password"

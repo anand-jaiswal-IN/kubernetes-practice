@@ -1,0 +1,25 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-app-frontend-deployment
+  namespace: notes-app
+  labels:
+    app: notes-app-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: notes-app-frontend
+  template:
+    metadata:
+      labels:
+        app: notes-app-frontend
+    spec:
+      containers:
+        - name: notes-app-frontend-c
+          image: anandjaiswalprofessional/notes-app-frontend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: API_URL
+              value: "http://localhost:8000"

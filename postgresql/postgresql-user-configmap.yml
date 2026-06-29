@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgresql-db-user
+  namespace: database
+data:
+  POSTGRES_USER: "postgres"

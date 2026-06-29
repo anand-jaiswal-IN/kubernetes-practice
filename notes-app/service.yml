@@ -1,0 +1,43 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: db
+  namespace: notes-app
+spec:
+  selector:
+    app: notes-app-db
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP
+
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: backend
+  namespace: notes-app
+spec:
+  selector:
+    app: notes-app-backend
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP
+
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: frontend
+  namespace: notes-app
+spec:
+  selector:
+    app: notes-app-frontend
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
